@@ -11,6 +11,7 @@
 
 ## Docker
 <img width="476" alt="CleanShot 2022-12-24 at 22 35 10@2x" src="https://user-images.githubusercontent.com/33937365/209438360-99fc5a4a-1c19-4a0e-a699-c0237d885865.png">
+
 * build/libs 경로에 있는 jar을 JDK11로 실행해주는 Docker 이미지
 
 ## Kubernetes
