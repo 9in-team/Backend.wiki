@@ -1,5 +1,6 @@
 # CI
 <img src="https://user-images.githubusercontent.com/33937365/209438229-171be2d5-58ce-45d5-b435-fb04e7286c18.png" width="50%">
+
 * 사진 설명 참고
 * 위와 같이 PR에 대한 Actions를 작성해두면
 * PR을 올릴 때마다 자동으로 빌드를 해서 테스트가 잘 실행되는지 확인함
