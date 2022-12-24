@@ -16,4 +16,4 @@
 * build/libs 경로에 있는 jar을 JDK11로 실행해주는 Docker 이미지
 
 ## Kubernetes
-![CleanShot 2022-12-24 at 22 36 13@2x](https://user-images.githubusercontent.com/33937365/209438426-b86e76c1-9cbc-4ed1-b1cb-1ac6e4dc7c91.png)
+<img src="https://user-images.githubusercontent.com/33937365/209438426-b86e76c1-9cbc-4ed1-b1cb-1ac6e4dc7c91.png" width="50%">
