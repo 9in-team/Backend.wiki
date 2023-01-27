@@ -1,4 +1,3 @@
-# 9in.team API 설계
 > Request/Response 모두 json 형식
 
 ### 카카오 로그인
