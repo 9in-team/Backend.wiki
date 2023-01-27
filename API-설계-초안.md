@@ -1,0 +1,212 @@
+# 9in.team API 설계
+> Request/Response 모두 json 형식
+
+### 카카오 로그인
+POST /login
+입력: OAuth에 필요한 파라미터들
+출력: 결과, 성공 시 JWT 토큰 추가
+```json
+{ result: "SUCCESS" }
+{ result: "ERROR", description: "" } // ERROR는 미처 처리 못한 예외
+```
+
+### 로그아웃
+POST /logout
+입력: X
+출력: 결과
+```json
+{ result: "SUCCESS" }
+{ result: "NOT_LOGINED" }
+{ result: "ERROR", description: "" }
+```
+
+### 모집글 목록
+GET /teams
+입력: X
+출력: 모집글 목록
+```json
+{
+  result: "SUCCESS",
+  teams: [
+    { teamId: 0, subject: "제목", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" },
+	{ teamId: 1, subject: "제목", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" }
+  ]
+}
+{ result: "ERROR", description: "" }
+```
+
+### 모집글 상세 정보
+GET /teams/{teamId}
+입력: teamId (QueryParam)
+출력: 모집글 상세 정보
+```json
+{
+  result: "SUCCESS",
+  subject: "제목",
+  hashtags: ["a", "b"],
+  roles: [
+    { name: "개발자", number: 1 },
+    { name: "디자이너", number: 1 }
+  ]
+  content: "내용"
+  applyTemplate: [
+    { type: "text", question: "안녕하세요?" },
+    { type: "image", question: "증명사진" },
+    { type: "radiobox", question: "동의?", options: [ "예", "아니오" ] }
+  ]
+  lastModified: "yyyy-MM-dd HH:mm:ss"
+}
+{ result: "ERROR", description: "" }
+```
+
+### 모집글 작성
+POST /teams
+입력: 제목, 태그, 모집 역할, 설명, 지원 양식
+```json
+{
+  subject: "제목",
+  hashtags: [100, 101], // hashtag의 고유번호
+  role: 123, // role의 고유번호
+  content: "설명",
+  answers: [
+    { type: "text", question: "안녕하세요?" },
+    { type: "image", question: "증명사진" },
+    { type: "radiobox", question: "동의?", options: [ "예", "아니오" ] }
+  ]
+}
+```
+출력: 결과
+```json
+{ result: "SUCCESS", teamId: 123 }
+{ result: "ERROR", description: "" }
+```
+### 지원서 작성
+POST /teams/{teamId}/apply
+입력: teamId, 모집 역할, 지원 양식
+```json
+{
+  teamId: 1
+  role: 123, // role의 고유번호
+  answers: [
+    { template_id: 1, answer: "네" },
+    { template_id: 2, answer: "imgur.com/12345" },
+    { template_id: 3, answer: "예" ] }
+  ]
+}
+```
+출력: 결과
+```json
+{ result: "SUCCESS", applicationId: 123 }
+{ result: "ERROR", description: "" }
+```
+
+### 해시태그 목록
+GET /hashtags
+입력: X
+출력: 해시태그 목록
+```json
+{
+  result: "SUCCESS",
+  list: [
+    { name: "Backend", count: 999 },
+    { name: "iOS", count: 1, subscribing: true }
+  ]
+}
+{ result: "ERROR", description: "" }
+```
+
+### 내 구독 알림 수신 목록
+GET /mySubscription/notifications
+입력: X
+출력: 내 구독 알림 목록
+```json
+{
+  result: "SUCCESS",
+  notifications: [
+    { teamId: 0, subject: "제목", subscribingTags: ["a"], lastModified: "yyyy-MM-dd HH:mm:ss" },
+    { teamId: 1, subject: "제목", subscribingTags: ["a"], lastModified: "yyyy-MM-dd HH:mm:ss" }
+  ]
+}
+```
+
+### 해시태그 구독
+POST /mySubscription/hashtags
+입력: 구독할 해시태그
+```json
+{ tagToSubscribe: 1 } // 해시태그 고유번호
+```
+출력: 결과
+```json
+{ result: "SUCCESS" }
+{ result: "ERROR", description: "" }
+```
+
+### 내 찜 리스트 조회
+GET /myWishTeam
+입력: X  
+출력: 내 찜 모집글 목록
+```json
+{
+  result: "SUCCESS",
+  teams: [
+    { teamId: 0, subject: "제목", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" },
+	{ teamId: 1, subject: "제목", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" }
+  ]
+}
+{ result: "ERROR", description: "" }
+```json
+
+### 팀 찜하기
+POST /myWishTeam
+입력: 찜할 모집글 id
+```json
+{ teamIdToWish: 1 } // 팀 고유번호
+```
+출력: 결과
+```json
+{ result: "SUCCESS" }
+{ result: "ERROR", description: "" }
+```
+
+### 대화방 목록
+GET /chats
+입력: X
+내용: 대화중인 대화방 목록
+```json
+{
+  result: "SUCCESS",
+  chatRooms: [
+    { roomId: 0, relatedTeamId: 123, relatedTeamSubject: "제목", recentMessage: "가장 최근 메시지" }, 
+    { roomId: 1, relatedTeamId: 123, relatedTeamSubject: "제목", recentMessage: "가장 최근 메시지" }, 
+  ]
+}
+{ result: "ERROR", description: "" }
+```
+
+### 대화 내용 조회
+GET /chats/{chatId}
+입력: chatId
+출력: 대화 내용
+```json
+{
+  result: "SUCCESS",
+  chats: [
+    { chatId: 0, userId: "id1", message: "메시지", createdAt: "yyyy-MM-dd HH:mm:ss" },
+    { chatId: 1, userId: "id2", message: "메시지", createdAt: "yyyy-MM-dd HH:mm:ss" },
+  ]
+}
+{ result: "ERROR", description: "" }
+```
+
+### 채팅 보내기
+POST /chats/{chatId}
+입력: chatId, 보낼 메시지
+```json
+{ message: "메시지" }
+{ image_url: "imgur.com/12345" }
+```
+출력: 결과
+```json
+{ result: "SUCCESS" }
+{ result: "ERROR", description: "" }
+```
