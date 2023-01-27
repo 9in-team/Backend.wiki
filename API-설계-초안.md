@@ -3,7 +3,9 @@
 
 ### 카카오 로그인
 POST /login
+
 입력: OAuth에 필요한 파라미터들
+
 출력: 결과, 성공 시 JWT 토큰 추가
 ```javascript
 { result: "SUCCESS" }
@@ -12,7 +14,9 @@ POST /login
 
 ### 로그아웃
 POST /logout
+
 입력: X
+
 출력: 결과
 ```javascript
 { result: "SUCCESS" }
@@ -22,7 +26,9 @@ POST /logout
 
 ### 모집글 목록
 GET /teams
+
 입력: X
+
 출력: 모집글 목록
 ```javascript
 {
@@ -37,7 +43,9 @@ GET /teams
 
 ### 모집글 상세 정보
 GET /teams/{teamId}
-입력: teamId (QueryParam)
+
+입력: teamId
+
 출력: 모집글 상세 정보
 ```javascript
 {
@@ -61,6 +69,7 @@ GET /teams/{teamId}
 
 ### 모집글 작성
 POST /teams
+
 입력: 제목, 태그, 모집 역할, 설명, 지원 양식
 ```javascript
 {
@@ -74,6 +83,7 @@ POST /teams
     { type: "radiobox", question: "동의?", options: [ "예", "아니오" ] }
   ]
 }
+
 ```
 출력: 결과
 ```javascript
@@ -82,6 +92,7 @@ POST /teams
 ```
 ### 지원서 작성
 POST /teams/{teamId}/apply
+
 입력: teamId, 모집 역할, 지원 양식
 ```javascript
 {
@@ -94,6 +105,7 @@ POST /teams/{teamId}/apply
   ]
 }
 ```
+
 출력: 결과
 ```javascript
 { result: "SUCCESS", applicationId: 123 }
@@ -102,7 +114,9 @@ POST /teams/{teamId}/apply
 
 ### 해시태그 목록
 GET /hashtags
+
 입력: X
+
 출력: 해시태그 목록
 ```javascript
 {
@@ -117,7 +131,9 @@ GET /hashtags
 
 ### 내 구독 알림 수신 목록
 GET /mySubscription/notifications
+
 입력: X
+
 출력: 내 구독 알림 목록
 ```javascript
 {
@@ -131,10 +147,13 @@ GET /mySubscription/notifications
 
 ### 해시태그 구독
 POST /mySubscription/hashtags
+
 입력: 구독할 해시태그
+
 ```javascript
 { tagToSubscribe: 1 } // 해시태그 고유번호
 ```
+
 출력: 결과
 ```javascript
 { result: "SUCCESS" }
@@ -143,7 +162,9 @@ POST /mySubscription/hashtags
 
 ### 내 찜 리스트 조회
 GET /myWishTeam
+
 입력: X  
+
 출력: 내 찜 모집글 목록
 ```javascript
 {
@@ -154,14 +175,16 @@ GET /myWishTeam
   ]
 }
 { result: "ERROR", description: "" }
-```javascript
+```
 
 ### 팀 찜하기
 POST /myWishTeam
+
 입력: 찜할 모집글 id
 ```javascript
 { teamIdToWish: 1 } // 팀 고유번호
 ```
+
 출력: 결과
 ```javascript
 { result: "SUCCESS" }
@@ -170,7 +193,9 @@ POST /myWishTeam
 
 ### 대화방 목록
 GET /chats
+
 입력: X
+
 내용: 대화중인 대화방 목록
 ```javascript
 {
@@ -185,7 +210,9 @@ GET /chats
 
 ### 대화 내용 조회
 GET /chats/{chatId}
+
 입력: chatId
+
 출력: 대화 내용
 ```javascript
 {
@@ -200,11 +227,13 @@ GET /chats/{chatId}
 
 ### 채팅 보내기
 POST /chats/{chatId}
+
 입력: chatId, 보낼 메시지
 ```javascript
 { message: "메시지" }
 { image_url: "imgur.com/12345" }
 ```
+
 출력: 결과
 ```javascript
 { result: "SUCCESS" }
