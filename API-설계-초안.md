@@ -14,7 +14,7 @@ POST /login
 POST /logout
 입력: X
 출력: 결과
-```json
+```javascript
 { result: "SUCCESS" }
 { result: "NOT_LOGINED" }
 { result: "ERROR", description: "" }
@@ -24,7 +24,7 @@ POST /logout
 GET /teams
 입력: X
 출력: 모집글 목록
-```json
+```javascript
 {
   result: "SUCCESS",
   teams: [
@@ -39,7 +39,7 @@ GET /teams
 GET /teams/{teamId}
 입력: teamId (QueryParam)
 출력: 모집글 상세 정보
-```json
+```javascript
 {
   result: "SUCCESS",
   subject: "제목",
@@ -62,7 +62,7 @@ GET /teams/{teamId}
 ### 모집글 작성
 POST /teams
 입력: 제목, 태그, 모집 역할, 설명, 지원 양식
-```json
+```javascript
 {
   subject: "제목",
   hashtags: [100, 101], // hashtag의 고유번호
@@ -76,14 +76,14 @@ POST /teams
 }
 ```
 출력: 결과
-```json
+```javascript
 { result: "SUCCESS", teamId: 123 }
 { result: "ERROR", description: "" }
 ```
 ### 지원서 작성
 POST /teams/{teamId}/apply
 입력: teamId, 모집 역할, 지원 양식
-```json
+```javascript
 {
   teamId: 1
   role: 123, // role의 고유번호
@@ -95,7 +95,7 @@ POST /teams/{teamId}/apply
 }
 ```
 출력: 결과
-```json
+```javascript
 { result: "SUCCESS", applicationId: 123 }
 { result: "ERROR", description: "" }
 ```
@@ -104,7 +104,7 @@ POST /teams/{teamId}/apply
 GET /hashtags
 입력: X
 출력: 해시태그 목록
-```json
+```javascript
 {
   result: "SUCCESS",
   list: [
@@ -119,7 +119,7 @@ GET /hashtags
 GET /mySubscription/notifications
 입력: X
 출력: 내 구독 알림 목록
-```json
+```javascript
 {
   result: "SUCCESS",
   notifications: [
@@ -132,11 +132,11 @@ GET /mySubscription/notifications
 ### 해시태그 구독
 POST /mySubscription/hashtags
 입력: 구독할 해시태그
-```json
+```javascript
 { tagToSubscribe: 1 } // 해시태그 고유번호
 ```
 출력: 결과
-```json
+```javascript
 { result: "SUCCESS" }
 { result: "ERROR", description: "" }
 ```
@@ -145,7 +145,7 @@ POST /mySubscription/hashtags
 GET /myWishTeam
 입력: X  
 출력: 내 찜 모집글 목록
-```json
+```javascript
 {
   result: "SUCCESS",
   teams: [
@@ -154,16 +154,16 @@ GET /myWishTeam
   ]
 }
 { result: "ERROR", description: "" }
-```json
+```javascript
 
 ### 팀 찜하기
 POST /myWishTeam
 입력: 찜할 모집글 id
-```json
+```javascript
 { teamIdToWish: 1 } // 팀 고유번호
 ```
 출력: 결과
-```json
+```javascript
 { result: "SUCCESS" }
 { result: "ERROR", description: "" }
 ```
@@ -172,7 +172,7 @@ POST /myWishTeam
 GET /chats
 입력: X
 내용: 대화중인 대화방 목록
-```json
+```javascript
 {
   result: "SUCCESS",
   chatRooms: [
@@ -187,7 +187,7 @@ GET /chats
 GET /chats/{chatId}
 입력: chatId
 출력: 대화 내용
-```json
+```javascript
 {
   result: "SUCCESS",
   chats: [
@@ -201,12 +201,12 @@ GET /chats/{chatId}
 ### 채팅 보내기
 POST /chats/{chatId}
 입력: chatId, 보낼 메시지
-```json
+```javascript
 { message: "메시지" }
 { image_url: "imgur.com/12345" }
 ```
 출력: 결과
-```json
+```javascript
 { result: "SUCCESS" }
 { result: "ERROR", description: "" }
 ```
