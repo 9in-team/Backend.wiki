@@ -5,7 +5,7 @@
 POST /login
 입력: OAuth에 필요한 파라미터들
 출력: 결과, 성공 시 JWT 토큰 추가
-```json
+```javascript
 { result: "SUCCESS" }
 { result: "ERROR", description: "" } // ERROR는 미처 처리 못한 예외
 ```
