@@ -40,8 +40,8 @@ GET /teams
 {
   result: "SUCCESS",
   teams: [
-    { teamId: 0, subject: "제목", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" },
-	{ teamId: 1, subject: "제목", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" }
+    { teamId: 0, subject: "제목", leader: "김진홍", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" },
+	{ teamId: 1, subject: "제목", leader: "김진홍", hashtags: ["a", "b"], lastModified: "yyyy-MM-dd HH:mm:ss" }
   ]
 }
 { result: "ERROR", description: "" }
@@ -57,6 +57,7 @@ GET /teams/{teamId}
 {
   result: "SUCCESS",
   subject: "제목",
+  leaderId: 1231
   hashtags: ["a", "b"],
   roles: [
     { name: "개발자", number: 1 },
@@ -69,6 +70,7 @@ GET /teams/{teamId}
     { type: "radiobox", question: "동의?", options: [ "예", "아니오" ] }
   ]
   lastModified: "yyyy-MM-dd HH:mm:ss"
+  liked: false
 }
 { result: "ERROR", description: "" }
 ```
@@ -79,6 +81,7 @@ POST /teams
 입력: 제목, 태그, 모집 역할, 설명, 지원 양식
 ```javascript
 {
+  type: "study"
   subject: "제목",
   hashtags: [100, 101], // hashtag의 고유번호
   role: 123, // role의 고유번호
@@ -87,7 +90,8 @@ POST /teams
     { type: "text", question: "안녕하세요?" },
     { type: "image", question: "증명사진" },
     { type: "radiobox", question: "동의?", options: [ "예", "아니오" ] }
-  ]
+  ],
+  messenger_link: "https://open.kakao.com/abcdef"
 }
 
 ```
