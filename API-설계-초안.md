@@ -7,10 +7,29 @@
 ## API 설계
 > Request/Response 모두 json 형식
 
+
+### 카카오 로그인
+POST /join
+
+입력 : 유저 정보
+{
+"email":"male@naver.com",
+"nickname" : "hello",
+"imageId" : "http://www.naver.com"    
+}
+
+입력: OAuth에 필요한 파라미터들
+{
+    "kakaoAccessToken" : "asdfasdfasdfsadf"
+}
+
 ### 카카오 로그인
 POST /login
 
 입력: OAuth에 필요한 파라미터들
+{
+    "kakaoAccessToken" : "asdfasdfasdfsadf"
+}
 
 출력: 결과, 성공 시 JWT 토큰 추가
 ```javascript
