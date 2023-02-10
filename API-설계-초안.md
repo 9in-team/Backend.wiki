@@ -12,17 +12,20 @@
 POST /join
 
 입력 : 유저 정보
+```
 {
 "email":"male@naver.com",
 "nickname" : "hello",
 "imageId" : "http://www.naver.com"    
 }
+```
 
 입력: OAuth에 필요한 파라미터들
+```
 {
     "kakaoAccessToken" : "asdfasdfasdfsadf"
 }
-
+```
 ### 카카오 로그인
 POST /login
 
