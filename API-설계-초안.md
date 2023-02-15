@@ -20,6 +20,13 @@ POST /join
 }
 ```
 
+출력
+```js
+{ result: "SUCCESS", description: "" }
+{ result: "DUPLICATE_EMAIL", description: "이미 가입된 이메일입니다." }
+{ result: "ERROR", description: "" } // ERROR는 미처 처리 못한 예외
+```
+
 ### 카카오 로그인
 POST /login
 
@@ -31,8 +38,8 @@ POST /login
 ```
 
 출력: 결과, 성공 시 JWT 토큰 추가
-```javascript
-{ result: "SUCCESS" }
+```js
+{ result: "SUCCESS", description: "" }
 { result: "ERROR", description: "" } // ERROR는 미처 처리 못한 예외
 ```
 
