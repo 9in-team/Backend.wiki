@@ -14,9 +14,9 @@ POST /join
 입력 : 유저 정보
 ```js
 {
-    "email":"male@naver.com",
-    "nickname" : "hello",
-    "imageId" : "http://www.naver.com"    
+    "email": "male@naver.com",
+    "nickname": "hello",
+    "imageId": "http://www.naver.com"
 }
 ```
 
