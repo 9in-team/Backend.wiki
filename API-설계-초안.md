@@ -13,10 +13,10 @@ POST /join
 
 입력 : 유저 정보
 ```
-{
-"email":"male@naver.com",
-"nickname" : "hello",
-"imageId" : "http://www.naver.com"    
+{js
+    "email":"male@naver.com",
+    "nickname" : "hello",
+    "imageId" : "http://www.naver.com"    
 }
 ```
 
