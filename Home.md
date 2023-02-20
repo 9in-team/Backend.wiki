@@ -2,4 +2,4 @@
 
 [ERD](https://github.com/9in-team/Backend/wiki/ERD)
 
-[프로젝트 규칙](https://github.com/9in-team/Backend/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B7%9C%EC%B9%99)
+[개발 가이드라인](https://github.com/9in-team/Backend/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B7%9C%EC%B9%99)
