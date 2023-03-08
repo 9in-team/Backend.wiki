@@ -14,7 +14,7 @@ POST /login
 { 
   details: {
     email: "",
-    nickname: ""
+    nickname: "",
     imageUrl: ""
   }
 }
