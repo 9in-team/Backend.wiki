@@ -105,17 +105,20 @@ POST /teams
 입력: 제목, 태그, 모집 역할, 설명, 지원 양식
 ```javascript
 {
-  type: "study"
-  subject: "제목",
-  hashtags: [100, 101], // hashtag의 고유번호
-  role: 123, // role의 고유번호
-  content: "설명",
-  answers: [
-    { type: "text", question: "안녕하세요?" },
-    { type: "image", question: "증명사진" },
-    { type: "radiobox", question: "동의?", options: [ "예", "아니오" ] }
-  ],
-  messenger_link: "https://open.kakao.com/abcdef"
+    "type" : "STUDY",
+    "subject" : "스프링 프젝 구함",
+    "hashTags" : ["kotlin", "spring"],
+    "teamRoles" : [
+        {"roleName" : "프론트엔드", "roleRequired" : 2},
+        {"roleName" : "백엔드", "roleRequired" : 3}
+    ],
+    "content" : "열심히 할 사람 구함",
+    "teamTemplates" : [
+        {"type" : "TEXT","question" : "의지를 말해보아라"},
+        {"type" : "RADIOBOX", "question" : "열심히 할거니", "options" : ["네", "아니오"]}
+    ],
+    "messengerLink" : "http://"
+
 }
 
 ```
