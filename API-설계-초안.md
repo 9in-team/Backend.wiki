@@ -100,32 +100,218 @@ GET /teams/{teamId}
 ```
 
 ### 모집글 작성
-POST /teams
+POST /team/{accountId}
 
 입력: 제목, 태그, 모집 역할, 설명, 지원 양식
 ```javascript
 {
-    "type" : "STUDY",
+    {
+    "subjectType" : "PROJECT",
     "subject" : "스프링 프젝 구함",
-    "hashTags" : ["kotlin", "spring"],
-    "teamRoles" : [
-        {"roleName" : "프론트엔드", "roleRequired" : 2},
-        {"roleName" : "백엔드", "roleRequired" : 3}
+    "types" : ["KOTLIN","JAVA", "MYSQL"],
+    "roles" : [
+        {"name" : "프론트엔드", "requiredCount" : 2},
+        {"name" : "백엔드", "requiredCount" : 3}
     ],
     "content" : "열심히 할 사람 구함",
     "teamTemplates" : [
         {"type" : "TEXT","question" : "의지를 말해보아라"},
-        {"type" : "RADIOBOX", "question" : "열심히 할거니", "options" : ["네", "아니오"]}
+        {"type" : "CHECKBOX", "question" : "열심히 할거니", "options" : "네, 아니"}
     ],
-    "messengerLink" : "http://"
+    "openChatUrl" : "http://9in-proejct.chat"
+}
 
 }
 
 ```
 출력: 결과
 ```javascript
-{ result: "SUCCESS", teamId: 123 }
-{ result: "ERROR", description: "" }
+{ 
+    "detail": {
+        "teamId": 2,
+        "openChatUrl": "http://9in-proejct.chat",
+        "content": "열심히 할 사람 구함",
+        "subject": "스프링 프젝 구함",
+        "teamTemplates": [
+            {
+                "type": "TEXT",
+                "question": "의지를 말해보아라",
+                "options": null
+            },
+            {
+                "type": "CHECKBOX",
+                "question": "열심히 할거니",
+                "options": "네, 아니"
+            }
+        ],
+        "types": [
+            "KOTLIN",
+            "JAVA",
+            "MYSQL"
+        ],
+        "subjectType": "PROJECT",
+        "roles": [
+            {
+                "name": "프론트엔드",
+                "requiredCount": 2,
+                "hiredCount": 0
+            },
+            {
+                "name": "백엔드",
+                "requiredCount": 3,
+                "hiredCount": 0
+            }
+        ]
+    },
+    "errorMessage": null
+ }
+```
+### 해시태그 조회
+GET /team/hashtag
+
+출력 결과 : project 변수는 project에 대한 해시태그 study 변수는 study에 대한 해시태그
+```javascript
+{
+    "detail": {
+        "project": [
+            {
+                "name": "PYTHON",
+                "value": "Python"
+            },
+            {
+                "name": "SPRING_FRAMEWORK",
+                "value": "Spring Framework"
+            },
+            {
+                "name": "AWS",
+                "value": "AWS"
+            },
+            {
+                "name": "IOS",
+                "value": "iOS"
+            },
+            {
+                "name": "JAVASCRIPT",
+                "value": "JavaScript"
+            },
+            {
+                "name": "HTML",
+                "value": "HTML"
+            },
+            {
+                "name": "JAVA",
+                "value": "Java"
+            },
+            {
+                "name": "C_SHARP",
+                "value": "C#"
+            },
+            {
+                "name": "C_PLUS_PLUS",
+                "value": "C++"
+            },
+            {
+                "name": "REACT",
+                "value": "React.js"
+            },
+            {
+                "name": "NODE",
+                "value": "Node.js"
+            },
+            {
+                "name": "VUE",
+                "value": "Vue.js"
+            },
+            {
+                "name": "MYSQL",
+                "value": "MySQL"
+            },
+            {
+                "name": "KOTLIN",
+                "value": "Kotlin"
+            },
+            {
+                "name": "ANDROID",
+                "value": "Android"
+            },
+            {
+                "name": "SQL",
+                "value": "SQL"
+            }
+        ],
+        "study": [
+            {
+                "name": "PYTHON",
+                "value": "Python"
+            },
+            {
+                "name": "SPRING_FRAMEWORK",
+                "value": "Spring Framework"
+            },
+            {
+                "name": "AWS",
+                "value": "AWS"
+            },
+            {
+                "name": "IOS",
+                "value": "iOS"
+            },
+            {
+                "name": "JAVASCRIPT",
+                "value": "JavaScript"
+            },
+            {
+                "name": "HTML",
+                "value": "HTML"
+            },
+            {
+                "name": "JAVA",
+                "value": "Java"
+            },
+            {
+                "name": "C_SHARP",
+                "value": "C#"
+            },
+            {
+                "name": "C_PLUS_PLUS",
+                "value": "C++"
+            },
+            {
+                "name": "REACT",
+                "value": "React.js"
+            },
+            {
+                "name": "NODE",
+                "value": "Node.js"
+            },
+            {
+                "name": "VUE",
+                "value": "Vue.js"
+            },
+            {
+                "name": "MYSQL",
+                "value": "MySQL"
+            },
+            {
+                "name": "KOTLIN",
+                "value": "Kotlin"
+            },
+            {
+                "name": "ANDROID",
+                "value": "Android"
+            },
+            {
+                "name": "SQL",
+                "value": "SQL"
+            },
+            {
+                "name": "ALGORITHM",
+                "value": "알고리즘"
+            }
+        ]
+    },
+    "errorMessage": null
+} 
 ```
 ### 지원서 작성
 POST /teams/{teamId}/apply
