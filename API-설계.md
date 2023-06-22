@@ -51,6 +51,7 @@ PUT /account/{id}
 ```
 
 ## 회원 탈퇴
+> 이 부분의 {id}도 위에서 언급한 것과 동일
 
 **요청**
 DELETE /account/{id}
