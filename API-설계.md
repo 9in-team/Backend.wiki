@@ -101,8 +101,7 @@ POST /team/{id}
     "teamTemplates": [
       {
         "type": "TEXT",
-        "question": "의지를 말해보아라",
-        "options": null
+        "question": "의지를 말해보아라"
       },
       {
         "type": "CHECKBOX",
