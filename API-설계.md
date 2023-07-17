@@ -4,7 +4,7 @@
 
 **요청**
 
-POST /account
+POST /login-with-kakao
 ```js
 { "accessToken": "" }
 ```
@@ -22,6 +22,9 @@ POST /account
   }
 }
 ```
+
+## 애플 로그인
+POST /login-with-apple
 
 ## 회원정보 수정
 
