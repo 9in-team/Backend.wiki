@@ -21,6 +21,8 @@ POST /login-with-kakao
     "imageUrl": ""
   }
 }
+
+// + jsessionid 쿠키 생성됨
 ```
 
 ## 애플 로그인
@@ -28,12 +30,8 @@ POST /login-with-apple
 
 ## 회원정보 수정
 
-> {id} 부분은 POST /account 의 응답으로 오는 id를 말하는 것.
-
-> 카카오 로그인 구현 이전에 만들어진 코드라 임시로 이렇게 해뒀으나 수정할 예정
-
 **요청**
-PUT /account/{id}
+PUT /account
 ```js
 {
     "nickname": "",
