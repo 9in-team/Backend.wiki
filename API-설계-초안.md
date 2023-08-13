@@ -100,7 +100,7 @@ GET /teams/{teamId}
 ```
 
 ### 모집글 작성
-POST /team/{accountId}
+POST /team
 
 입력: 제목, 태그, 모집 역할, 설명, 지원 양식
 ```javascript
