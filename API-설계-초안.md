@@ -401,16 +401,24 @@ GET /myWishTeam
 ```
 
 ### 팀 찜하기
-POST /myWishTeam
+POST /wish
 
 입력: 찜할 모집글 id
 ```javascript
-{ teamIdToWish: 1 } // 팀 고유번호
+{ teamId: 1 } // 팀 고유번호
 ```
 
 출력: 결과
 ```javascript
-{ result: "SUCCESS" }
+
+{
+  "detail": {
+    "wishId": 1,
+    "teamId": 1,
+    "accountName": "강헌"
+  }
+}
+
 { result: "ERROR", description: "" }
 ```
 
